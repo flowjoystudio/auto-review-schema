@@ -67,27 +67,44 @@ Use LinkedIn company pages, Crunchbase profiles, or Wikipedia articles where ava
 
 ## Webflow setup
 
-1. Select your **reviews wrapper** and add:
-   - `fj-review` / `list`
-   - `fj-review-item-name` / the name of your product or service
-   - `fj-review-item-type` / `SoftwareApplication`, `Product`, or `Service`
-   - `fj-review-item-id` / your product or homepage URL
-   - `fj-review-aggregate-value` / your overall rating
-   - `fj-review-aggregate-count` / your total number of ratings
+### Step 1 — Add the script
 
-2. Select each **review item** and add `fj-review` / `item`
+Paste the `<script>` tag into **Project Settings → Custom Code → Head Code**, or into **Page Settings → Custom Code → Before </body> tag** for page-specific use.
 
-3. On each **review item**, add the following attributes and bind them to CMS fields where applicable:
+### Step 2 — Add attributes to your review elements
+
+In the Webflow Designer, open the **Navigator** panel (Cmd/Ctrl + U) to locate the correct elements. Select each element, open the **Element Settings** panel (D key), scroll down to **Custom Attributes**, and add the attribute name and value.
+
+**On the reviews section wrapper** (the Div Block or Section containing all your review items):
+
+| Attribute | Value |
+|---|---|
+| `fj-review` | `list` |
+| `fj-review-item-name` | Name of your product or service e.g. `Ecanvasser` |
+| `fj-review-item-type` | `SoftwareApplication`, `Product`, or `Service` |
+| `fj-review-item-id` | Canonical URL of your product e.g. `https://www.ecanvasser.com` |
+| `fj-review-aggregate-value` | Overall rating e.g. `4.5` |
+| `fj-review-aggregate-count` | Total number of ratings e.g. `15000` |
+
+**On each review item** (the repeating Div Block for each individual review — or the Collection Item if using a CMS collection):
+
+| Attribute | Value |
+|---|---|
+| `fj-review` | `item` |
+
+Then add the following attributes to each review item and bind them to CMS fields where applicable using the **+** bind button:
 
 | Attribute | Bind to or set as |
 |---|---|
 | `fj-review-body` | Review text field |
-| `fj-review-author` | Reviewer name field |
+| `fj-review-author` | Reviewer full name field |
 | `fj-review-rating` | Rating field |
 | `fj-review-job-title` | Job title field |
 | `fj-review-works-for` | Company name field |
-| `fj-review-works-for-same-as` | Company LinkedIn URL field |
-| `fj-review-date` | Date field |
+| `fj-review-works-for-same-as` | Company LinkedIn, Crunchbase, or Wikipedia URL |
+| `fj-review-date` | Date published field |
+
+> **Note:** If your reviews are in a CMS Collection List, the wrapper attributes go on the **Collection List Wrapper** element and the item attributes go on the **Collection Item** element. If your reviews are static (not CMS-driven), the wrapper goes on the outermost Div Block and item attributes go on each individual review Div Block.
 
 ---
 
